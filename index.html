@@ -189,6 +189,7 @@
   .wn li { position:relative; padding-left:1.4rem; color:var(--ink-2); font-size:0.92rem; line-height:1.45; }
   .wn li::before { content:""; position:absolute; left:0; top:0.45em; width:0.5rem; height:0.5rem; border-radius:50%; background:var(--coral); }
   .wn li b, .wn-lead b { color:var(--ink); }
+  .wnall { display:block; margin:0.9rem auto 0; }
   .wnclose { margin-top:1.3rem; width:100%; appearance:none; border:0; background:var(--coral); color:#2a0b07; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1rem; padding:0.85rem; border-radius:12px; cursor:pointer; }
   .clogs { padding-block: 1.5rem 3rem; display: grid; gap: 1.1rem; }
   .clog { background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:20px; padding:1.3rem 1.25rem; text-align:left; }
@@ -565,6 +566,7 @@
       <li><b>Goal screen.</b> The calorie target is previewed while you set your goal.</li>
     </ul>
     <button class="wnclose" type="button" id="wnclose">Got it</button>
+    <button class="wnlink wnall" type="button" id="wnall">See every past update</button>
   </div>
 </div>
 <script>
@@ -577,7 +579,10 @@
   if(c)c.addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target===m)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
-  try{if(!localStorage.getItem('wn_020_seen'))open();}catch(e){open();}
+  var all=document.getElementById('wnall');
+  if(all)all.addEventListener('click',function(){close();location.hash='changelog';});
+  var h=(location.hash||'').replace('#','');
+  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_020_seen'))open();}catch(e){open();}}
 })();
 </script>
 </body>
