@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stige Beta</title>
+<meta name="description" content="Install the private Stige Android beta and learn how it works: a one-minute install walkthrough, a look inside the app, and what to test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=Newsreader:ital@1&display=swap">
+<style>
+  :root {
+    --paper: #F1EBDF; --ink: #15140F; --ink-2: #534E44; --line: #E4DCCB;
+    --card: #FFFFFF; --coral: #FF6B5E; --coral-deep: #D8402F;
+    --app-ink: #1a1813; --app-cream: #efece3; --app-coral: #ff6b5e;
+    --app-amber: #f3b64b; --app-lime: #bfe39a; --app-sky: #9ec9e8;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .band { padding-left: max(24px, env(safe-area-inset-left,0px)); padding-right: max(24px, env(safe-area-inset-right,0px)); }
+  .inner { max-width: 1040px; margin: 0 auto; }
+  h2 { font-weight: 800; font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -0.01em; margin: 0; }
+  a { color: var(--coral-deep); }
+  .eyebrow { font-weight: 800; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral-deep); }
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 800; border-radius: 12px; transition: background .15s ease, transform .08s ease; }
+  .btn:hover { background: #000; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .btn .arr { font-family: "Bricolage Grotesque", sans-serif; }
+
+  /* top nav + tab split */
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .inner { display: flex; justify-content: center; align-items: center; padding-block: 0.8rem; }
+  .seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px; gap: 3px; box-shadow: 0 2px 8px rgba(21,20,15,.07); }
+  .seg button { appearance: none; border: 0; background: transparent; font-family: inherit; font-weight: 800; font-size: 1rem; color: var(--ink-2); padding: 0.6rem 1.5rem; border-radius: 999px; cursor: pointer; transition: background .15s ease, color .15s ease; }
+  .seg button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .seg button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+  .panel[hidden] { display: none; }
+
+  /* hero */
+  .hero { max-width: 680px; margin: 0 auto; text-align: center; padding-block: 3.6rem 3.2rem; }
+  .mark { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: 0.9; text-transform: uppercase; letter-spacing: 0.005em; margin: 0.5rem 0 0; }
+  .chip { display: inline-block; margin-top: 0.9rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.32rem 0.7rem; background: #fff; }
+  .lede { margin: 1.2rem auto 0; font-size: 1.14rem; color: var(--ink-2); max-width: 46ch; }
+  .lede b { color: var(--ink); font-weight: 700; }
+  .get { margin-top: 1.9rem; display: flex; justify-content: center; align-items: center; gap: 1.3rem; flex-wrap: wrap; }
+  .get .btn { font-size: 1.1rem; padding: 1.05rem 1.7rem; }
+  .get .btn .arr { font-size: 1.2rem; }
+  .scan { display: flex; align-items: center; gap: 0.8rem; }
+  .scan .qr { flex: none; width: 96px; height: 96px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 7px; }
+  .scan .qr img, .scan .qr canvas { width: 82px !important; height: 82px !important; display: block; }
+  .scan .cap { font-size: 0.84rem; color: var(--ink-2); max-width: 14ch; }
+  .scan .cap b { color: var(--ink); display: block; }
+
+  /* phone mockups */
+  .phone { background: #0c0b08; border-radius: 28px; padding: 7px; box-shadow: 0 22px 46px -24px rgba(0,0,0,.6); }
+  .screen { background: var(--app-cream); border-radius: 22px; overflow: hidden; font-size: 10px; color: var(--app-ink); padding-bottom: 11px; }
+  .sstat { display:flex; justify-content:space-between; align-items:center; padding: 8px 12px 4px; font-weight:700; font-size: 9px; }
+  .sstat .av { width:16px; height:16px; border-radius:50%; background:#1a1813; color:#efece3; display:flex;align-items:center;justify-content:center; font-size:8px; }
+  .stabs { display:flex; gap:11px; padding: 2px 12px 8px; font-weight:800; font-size:9.5px; color:#9a9183; }
+  .stabs .on { color:#1a1813; border-bottom:2px solid var(--app-coral); padding-bottom:3px; }
+  .ahero { margin: 2px 10px 0; background: var(--app-ink); border-radius: 14px; padding: 11px 12px 12px; color: var(--app-cream); }
+  .ahero .k { font-size: 7px; font-weight:800; letter-spacing:0.12em; color:#b7ab97; }
+  .ahero .big { font-family:"Bricolage Grotesque",sans-serif; font-size: 21px; line-height:1; margin: 4px 0 2px; }
+  .ahero .meta { font-size:8px; color:#b7ab97; }
+  .weeks { display:flex; gap:5px; margin-top:9px; }
+  .weeks span { flex:1; text-align:center; font-weight:800; font-size:8px; padding:4px 0; border-radius:6px; background:#2a2620; color:#8a8070; }
+  .weeks .done { background:var(--app-lime); color:#243800; } .weeks .cur { background:var(--app-coral); color:#2a0b07; }
+  .abtn { margin-top:10px; background:var(--app-coral); color:#2a0b07; text-align:center; font-weight:800; font-size:9.5px; padding:8px; border-radius:9px; }
+  .arow { display:flex; align-items:center; gap:8px; margin: 8px 10px 0; background:#fff; border:1px solid #e7e1d4; border-radius:10px; padding:8px 9px; }
+  .arow .d { width:21px;height:21px;border-radius:7px;background:#efece3; flex:none; }
+  .arow .d.c { background: var(--app-coral); } .arow .d.a { background: var(--app-amber); } .arow .d.s { background: var(--app-sky); }
+  .arow .t { font-weight:800; font-size:9.5px; } .arow .s { font-size:7.5px; color:#9a9183; }
+  .arow .end { margin-left:auto; font-weight:800; font-size:9px; color:#9a9183; }
+  .macros { display:flex; gap:6px; margin:9px 10px 0; }
+  .macros .m { flex:1; background:#fff; border:1px solid #e7e1d4; border-radius:9px; padding:6px 7px; }
+  .macros .m .lab { font-size:6.5px; font-weight:800; letter-spacing:0.08em; color:#9a9183; }
+  .macros .m .v { font-weight:800; font-size:10px; margin-top:1px; }
+  .macros .m .bar { height:3px; border-radius:2px; background:#efe9dd; margin-top:4px; overflow:hidden; }
+  .macros .m .bar i { display:block; height:100%; border-radius:2px; }
+  .days { display:flex; gap:4px; margin:2px 10px 0; padding-bottom:2px; }
+  .days span { flex:1; text-align:center; font-weight:800; font-size:7.5px; padding:5px 0; border-radius:7px; background:#efe9dd; color:#9a9183; }
+  .days .on { background:var(--app-ink); color:var(--app-cream); }
+  .secbar { display:flex; align-items:center; justify-content:space-between; margin:10px 10px 0; }
+  .secbar .h { font-weight:800; font-size:9px; letter-spacing:0.1em; color:#7a7265; }
+  .secbar .n { font-size:7.5px; color:#9a9183; font-weight:700; }
+  .addrow { display:flex; align-items:center; gap:7px; margin:8px 10px 0; border:1.5px dashed var(--app-coral); color:var(--coral-deep); border-radius:10px; padding:8px 9px; font-weight:800; font-size:9px; }
+  .addrow .plus { font-family:"Bricolage Grotesque",sans-serif; font-size:13px; line-height:1; }
+
+  /* showcase (dark coverflow band) */
+  .showcase { background: var(--app-ink); color: var(--app-cream); overflow: hidden; }
+  .showcase .inner { padding-block: 3.4rem 3.8rem; text-align: center; }
+  .showcase .eyebrow { color: var(--coral); }
+  .showcase h2 { color: var(--app-cream); }
+  .showcase .intro { margin: 0.6rem auto 0; color: #b7ab97; max-width: 48ch; }
+  .coverflow { margin-top: 2.6rem; }
+  .cf-stage { position: relative; height: 386px; perspective: 1600px; }
+  .cf-slide { position: absolute; top: 0; left: 50%; width: 214px; margin-left: -107px; cursor: pointer;
+    transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .6s ease, filter .6s ease; will-change: transform, opacity; }
+  .cf-slide[data-pos="center"] { transform: translateX(0) scale(1) rotateY(0deg); opacity: 1; filter: none; z-index: 3; cursor: default; }
+  .cf-slide[data-pos="right"] { transform: translateX(74%) scale(.82) rotateY(-32deg); opacity: .5; filter: brightness(.68); z-index: 2; }
+  .cf-slide[data-pos="left"]  { transform: translateX(-74%) scale(.82) rotateY(32deg); opacity: .5; filter: brightness(.68); z-index: 2; }
+  .cf-slide[data-pos="hide"]  { transform: translateX(0) scale(.6); opacity: 0; z-index: 1; pointer-events: none; }
+  .cf-slide .phone { box-shadow: 0 30px 60px -28px rgba(0,0,0,.85); }
+  .cf-caption { margin-top: 1.4rem; min-height: 6.2rem; }
+  .cf-name { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.9rem, 3.4vw, 2.6rem); text-transform: uppercase; line-height: 1; letter-spacing: 0.005em; }
+  .cf-desc { margin: 0.55rem auto 0; color: #cdc4b4; max-width: 46ch; font-size: 1.05rem; }
+  .cbar { margin-top: 1.2rem; display: flex; align-items: center; justify-content: center; gap: 1.1rem; }
+  .cbtn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3c362d; background: transparent; color: var(--app-cream); font-family: "Bricolage Grotesque", sans-serif; font-size: 1.25rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .cbtn:hover { background: var(--coral); color: #2a0b07; border-color: var(--coral); }
+  .cbtn:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+  .dots { display: flex; align-items: center; gap: 0.5rem; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #4c463c; cursor: pointer; transition: background .2s ease, width .2s ease, border-radius .2s ease; }
+  .dot[aria-current="true"] { background: var(--coral); width: 24px; border-radius: 5px; }
+  .dot:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  /* install steps */
+  .install { padding-block: 3.2rem 0; text-align: center; }
+  .install p.intro { margin: 0.7rem auto 0; color: var(--ink-2); max-width: 56ch; }
+  .install p.intro b { color: var(--ink); }
+  .steps { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(188px, 1fr)); gap: 1rem; text-align: left; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.15rem 1.2rem; display: flex; flex-direction: column; height: 100%; }
+  .step .n { font-family:"Bricolage Grotesque",sans-serif; font-size: 1.9rem; line-height: 1; color: var(--coral); }
+  .step h3 { margin: 0.5rem 0 0; font-size: 1.02rem; font-weight: 800; }
+  .step p { margin: 0.3rem 0 0; color: var(--ink-2); font-size: 0.9rem; }
+  .step p b, .step h3 b { color: var(--ink); }
+  .step .see { margin-top: auto; padding-top: 0.7rem; }
+  .step .see i { color: var(--ink-2); font-style: normal; font-size: 0.82rem; }
+  .step .see i b { color: var(--coral-deep); }
+
+  .after { padding-block: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem; border-top: 1px solid var(--line); margin-top: 3rem; text-align: center; }
+  .after .blk h2 { font-size: 1.2rem; }
+  .after .blk p { margin: 0.55rem auto 0; color: var(--ink-2); max-width: 42ch; }
+  .after .blk p b { color: var(--ink); }
+
+  /* guide panel */
+  .gwrap { max-width: 760px; margin-inline: auto; }
+  .guide-head { padding-block: 3rem 0.5rem; }
+  .guide-head h1 { font-family:"Bricolage Grotesque",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0.01em; font-size: clamp(2.2rem, 6vw, 3.3rem); line-height: 0.95; margin: 0.5rem 0 0; }
+  .guide-head .lede { margin: 1rem 0 0; font-size: 1.1rem; color: var(--ink-2); max-width: 56ch; }
+  .guide-head .lede b { color: var(--ink); }
+  .gsec { padding-block: 1.7rem; border-top: 1px solid var(--line); max-width: 760px; margin-inline: auto; }
+  .gsec h2 { font-size: 1.3rem; display:flex; align-items:baseline; gap:0.6rem; }
+  .gsec h2 .num { font-family:"Bricolage Grotesque",sans-serif; font-weight:400; color: var(--coral); font-size: 1.5rem; }
+  .gsec > p { margin: 0.7rem 0 0; color: var(--ink-2); }
+  .gsec > p b { color: var(--ink); }
+  .gsec ul { margin: 0.8rem 0 0; padding-left: 0; list-style: none; }
+  .gsec ul li { position: relative; padding-left: 1.4rem; margin-top: 0.5rem; color: var(--ink-2); }
+  .gsec ul li::before { content: ""; position:absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--coral); }
+  .gsec ul li b { color: var(--ink); }
+  .test { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.5rem; }
+  .test h2 { margin-bottom: 0.2rem; }
+  .check { margin: 1rem 0 0; padding: 0; list-style: none; }
+  .check li { position: relative; padding-left: 1.9rem; margin-top: 0.7rem; color: var(--ink); }
+  .check li::before { content: ""; position:absolute; left: 0; top: 0.1em; width: 1.1rem; height: 1.1rem; border: 2px solid var(--coral); border-radius: 5px; }
+  .check li span { display:block; color: var(--ink-2); font-size: 0.92rem; }
+  .note { background:#FBF5EA; border:1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 1rem; font-size: 0.95rem; color: var(--ink-2); }
+  .note b { color: var(--ink); }
+  .guide-cta { padding-block: 2.2rem 0.5rem; max-width: 760px; margin-inline: auto; }
+  .guide-cta .btn { font-size: 1.05rem; padding: 1rem 1.6rem; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 1rem; }
+  footer .inner { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center; padding-block: 1.4rem 2.2rem; font-size: 0.86rem; color: var(--ink-2); }
+
+  @media (max-width: 840px) {
+    .hero { padding-block: 2.6rem 2.6rem; }
+    .after { grid-template-columns: 1fr; gap: 1.8rem; }
+  }
+  @media (max-width: 600px) {
+    .cf-stage { height: 408px; }
+    .cf-slide { width: 170px; margin-left: -85px; }
+    .cf-slide[data-pos="right"] { transform: translateX(78%) scale(.78) rotateY(-28deg); }
+    .cf-slide[data-pos="left"]  { transform: translateX(-78%) scale(.78) rotateY(28deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  .mark,.cf-name,.ahero .big,.step .n,.addrow .plus,.cbtn,.guide-head h1,.gsec h2 .num { font-weight: 800; }
+  .wnlink { appearance:none; border:0; background:transparent; color:var(--coral-deep); font-family:inherit; font-weight:800; font-size:0.82rem; letter-spacing:0.02em; cursor:pointer; margin-top:1rem; text-decoration:underline; text-underline-offset:3px; }
+  .wnmodal { position:fixed; inset:0; background:rgba(20,16,12,0.55); display:none; align-items:center; justify-content:center; padding:1.2rem; z-index:60; }
+  .wnmodal.open { display:flex; }
+  .wncard { background:var(--paper); border-radius:20px; max-width:440px; width:100%; max-height:85vh; overflow:auto; padding:1.5rem 1.35rem; box-shadow:0 24px 70px rgba(0,0,0,0.35); text-align:left; }
+  .wncard .eyebrow { color:var(--coral-deep); }
+  .wncard h3 { font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.55rem; margin:0.25rem 0 0.9rem; color:var(--ink); line-height:1.05; }
+  .wncard .wn-lead { background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:0.9rem 1rem; margin:0 0 1rem; color:var(--ink); font-size:0.92rem; line-height:1.5; }
+  .wn { list-style:none; padding:0; margin:0; display:grid; gap:0.75rem; }
+  .wn li { position:relative; padding-left:1.4rem; color:var(--ink-2); font-size:0.92rem; line-height:1.45; }
+  .wn li::before { content:""; position:absolute; left:0; top:0.45em; width:0.5rem; height:0.5rem; border-radius:50%; background:var(--coral); }
+  .wn li b, .wn-lead b { color:var(--ink); }
+  .wnclose { margin-top:1.3rem; width:100%; appearance:none; border:0; background:var(--coral); color:#2a0b07; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1rem; padding:0.85rem; border-radius:12px; cursor:pointer; }
+  .clogs { padding-block: 1.5rem 3rem; display: grid; gap: 1.1rem; }
+  .clog { background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:20px; padding:1.3rem 1.25rem; text-align:left; }
+  .clog .eyebrow { color:var(--coral-deep); }
+  .clog h2 { font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.4rem; line-height:1.1; margin:0.3rem 0 0.9rem; color:var(--ink); }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="band"><div class="inner">
+  <div class="seg" role="tablist" aria-label="Page">
+    <button role="tab" id="tab-install" aria-controls="panel-install" aria-selected="true" data-tab="install">Install</button>
+    <button role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">Testing guide</button>
+    <button role="tab" id="tab-changelog" aria-controls="panel-changelog" aria-selected="false" data-tab="changelog">Changelog</button>
+  </div>
+</div></div></nav>
+
+<!-- INSTALL PANEL -->
+<main id="panel-install" class="panel" role="tabpanel" aria-labelledby="tab-install">
+
+  <div class="band"><div class="inner hero">
+    <div class="eyebrow">Android private beta</div>
+    <h1 class="mark">Stige</h1>
+    <p class="lede">Thanks for helping me test it. It's a training and nutrition app I've been building.</p>
+    <div class="get">
+      <a class="btn" href="https://drive.google.com/file/d/1EyuXh8LKdRbh_hghO1Wgtup2hkgtq6Vc/view?usp=sharing" target="_blank" rel="noopener">Download the app</a>
+      <div class="scan">
+        <div class="qr" id="qr" aria-hidden="true"></div>
+        <div class="cap"><b>On a computer?</b>Scan this.</div>
+      </div>
+    </div>
+    <button class="wnlink" type="button" id="wnopen">What's new in 0.20</button>
+  </div></div>
+
+  <section class="showcase"><div class="band"><div class="inner">
+    <div class="eyebrow">A look inside</div>
+    <h2>The rest of the app</h2>
+    <p class="intro">Page through the other screens. Tap one, drag it, or let it rotate.</p>
+    <div class="coverflow" id="cf">
+      <div class="cf-stage">
+
+        <div class="cf-slide" data-name="Eat" data-desc="Log food into your meals and track macros against your daily targets. Search the database or scan a barcode.">
+          <div class="phone"><div class="screen">
+            <div class="sstat"><span>9:41</span><span class="av">S</span></div>
+            <div class="stabs"><span>Your Day</span><span class="on">Eat</span><span>Lift</span></div>
+            <div class="ahero">
+              <div class="k">CALORIES LEFT</div>
+              <div class="big">1,540</div>
+              <div class="meta">820 eaten &middot; 2,360 target</div>
+            </div>
+            <div class="macros">
+              <div class="m"><div class="lab">CARBS</div><div class="v">96g</div><div class="bar"><i style="width:55%;background:var(--app-amber)"></i></div></div>
+              <div class="m"><div class="lab">FAT</div><div class="v">28g</div><div class="bar"><i style="width:40%;background:var(--app-coral)"></i></div></div>
+              <div class="m"><div class="lab">PROTEIN</div><div class="v">71g</div><div class="bar"><i style="width:48%;background:var(--app-sky)"></i></div></div>
+            </div>
+            <div class="arow"><span class="d a"></span><div><div class="t">Breakfast</div><div class="s">Oats, banana &middot; 420 kcal</div></div></div>
+            <div class="arow"><span class="d c"></span><div><div class="t">Lunch</div><div class="s">Chicken, rice &middot; 400 kcal</div></div></div>
+            <div class="addrow"><span class="plus">+</span> Add food to Dinner</div>
+          </div></div>
+        </div>
+
+        <div class="cf-slide" data-name="Lift" data-desc="Run a workout one set at a time. The rest timer starts itself and your next lift is always queued up.">
+          <div class="phone"><div class="screen">
+            <div class="sstat"><span>9:41</span><span class="av">S</span></div>
+            <div class="stabs"><span>Your Day</span><span>Eat</span><span class="on">Lift</span></div>
+            <div class="ahero">
+              <div class="k">IN PROGRESS &middot; LEGS A</div>
+              <div class="big">Set 2 of 3</div>
+              <div class="meta">Hack Squat &middot; rest 1:28</div>
+              <div class="weeks"><span class="done">1</span><span class="cur">2</span><span>3</span></div>
+              <div class="abtn">Log 10 reps @ 230 lbs</div>
+            </div>
+            <div class="arow"><span class="d c"></span><div><div class="t">Hack Squat</div><div class="s">Working set &middot; 2 RIR</div></div><span class="end">2/3</span></div>
+            <div class="arow"><span class="d"></span><div><div class="t">Leg Press</div><div class="s">Up next &middot; 3 sets</div></div></div>
+            <div class="arow"><span class="d"></span><div><div class="t">Lying Curl</div><div class="s">Up next &middot; 3 sets</div></div></div>
+          </div></div>
+        </div>
+
+        <div class="cf-slide" data-name="Planner" data-desc="Build a mesocycle: lay out your training week, pick exercises and rep ranges, and it progresses you week to week.">
+          <div class="phone"><div class="screen">
+            <div class="sstat"><span>9:41</span><span class="av">S</span></div>
+            <div class="stabs"><span class="on">Build your week</span></div>
+            <div class="ahero">
+              <div class="k">MESOCYCLE &middot; 4 WEEKS</div>
+              <div class="big">Hypertrophy<br>Block 1</div>
+              <div class="meta">Push / Pull / Legs &middot; 5 days</div>
+            </div>
+            <div class="days"><span>Mon</span><span class="on">Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="secbar"><span class="h">LEGS DAY</span><span class="n">3 exercises</span></div>
+            <div class="arow"><span class="d c"></span><div><div class="t">Hack Squat</div><div class="s">3 sets &middot; 8-10 &middot; 2 RIR</div></div></div>
+            <div class="arow"><span class="d a"></span><div><div class="t">Lateral Raise</div><div class="s">3 sets &middot; 12-15 &middot; 1 RIR</div></div></div>
+            <div class="addrow"><span class="plus">+</span> Add exercise</div>
+          </div></div>
+        </div>
+
+      </div>
+      <div class="cf-caption">
+        <div class="cf-name" id="cfname" aria-live="polite">Eat</div>
+        <p class="cf-desc" id="cfdesc">Log food into your meals and track macros against your daily targets. Search the database or scan a barcode.</p>
+      </div>
+      <div class="cbar">
+        <button class="cbtn" type="button" id="cfprev" aria-label="Previous screen">&larr;</button>
+        <div class="dots" id="cfdots" role="tablist" aria-label="Screens"></div>
+        <button class="cbtn" type="button" id="cfnext" aria-label="Next screen">&rarr;</button>
+      </div>
+    </div>
+  </div></div></section>
+
+  <div class="band"><div class="inner install">
+    <h2>How to install it</h2>
+    <p class="intro">It's not on the Play Store yet, so your phone shows a couple of warnings while you install. These are the normal ones for an app installed from outside the store, not a sign anything's wrong. The steps below say exactly what each one says and what to tap.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Download it</h3><p>Tap <b>Download the app</b> above.</p><div class="see"><i>If Drive says it can't scan the file, that's just because it's big. Tap <b>Download anyway</b>.</i></div></div>
+      <div class="step"><div class="n">2</div><h3>Open the file</h3><p>Tap the download, or find it in <b>Files, then Downloads</b>.</p></div>
+      <div class="step"><div class="n">3</div><h3>Allow it</h3><p>Your phone asks to allow installs from this source. Tap <b>Settings</b>, turn it on, tap back.</p></div>
+      <div class="step"><div class="n">4</div><h3>Install</h3><p>Tap <b>Install</b>.</p><div class="see"><i>If Play Protect pops up, tap <b>More details, then Install anyway</b>.</i></div></div>
+      <div class="step"><div class="n">5</div><h3>Open it</h3><p>Tap <b>Open</b> and you're in.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="inner after">
+    <div class="blk">
+      <h2>Getting updates</h2>
+      <p>When I send a newer build, install it over the old one. <b>Don't uninstall first</b>, or you'll lose your data. It updates in place and keeps everything.</p>
+    </div>
+    <div class="blk">
+      <h2>Backing up your data</h2>
+      <p>In the app, go to <b>Profile, Settings, Your data</b>. Export saves everything to a file and Import loads it back, so you can move phones or just keep a copy.</p>
+    </div>
+  </div></div>
+
+</main>
+
+<!-- GUIDE PANEL -->
+<main id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+  <div class="band"><div class="inner gwrap guide-head">
+    <div class="eyebrow">A quick tour</div>
+    <h1>How it works<br>and what to test</h1>
+    <p class="lede">You don't have to read all of this. Just poke around like it's your real training app, and if anything feels off or breaks, let me know. Here's the short version of what each part does and what I'd most like a second pair of eyes on. <b>This is a preview of the in-app walkthrough I'm still building.</b></p>
+  </div></div>
+
+  <div class="band"><div class="inner">
+    <section class="gsec">
+      <h2><span class="num">1</span> First run: set your profile</h2>
+      <p>The first time you open it, it asks a few quick things: your goal (lose, maintain, or gain), bodyweight, height, age, and how active you are. From that it sets your starting calorie and macro targets. You can change any of it later in <b>Profile</b>.</p>
+      <ul>
+        <li>Everything is in <b>lbs</b>. There's no sign-up and no email.</li>
+        <li>If a number looks wrong, it's meant to be editable, not final.</li>
+      </ul>
+    </section>
+    <section class="gsec">
+      <h2><span class="num">2</span> Your Day: the hub</h2>
+      <p>This is the home screen. It shows the workout you're meant to do today, how many calories you have left, your steps, and your latest weigh-in, all in one place. Tap the big card to jump straight into today's workout.</p>
+      <ul>
+        <li>If today is a rest day, it says so, and you can <b>make it a training day</b> (or the reverse) right from here.</li>
+        <li>The tabs up top switch between <b>Your Day</b>, <b>Eat</b>, and <b>Lift</b>.</li>
+      </ul>
+    </section>
+    <section class="gsec">
+      <h2><span class="num">3</span> Eat: food and macros</h2>
+      <p>Log what you eat into Breakfast, Lunch, Dinner, or the workout meals. Search the food database, or scan a barcode with your camera. It tracks calories and macros against your targets for the day.</p>
+      <ul>
+        <li>Tap <b>Add food</b> and the search box opens with the keyboard ready, so you can just start typing.</li>
+        <li>Can't find something? <b>Create a custom food</b> and it's saved for next time.</li>
+        <li>The barcode scanner and food search both work over the internet, no setup.</li>
+      </ul>
+    </section>
+    <section class="gsec">
+      <h2><span class="num">4</span> Lift: run a workout</h2>
+      <p>Starting a workout walks you through it one set at a time. Log your reps and weight, the rest timer starts on its own, and it tells you what's next. Supersets alternate set by set.</p>
+      <ul>
+        <li>It remembers what you did last time, so you're not guessing your weights.</li>
+        <li>Finished sessions move into your history with graphs and progression over time.</li>
+      </ul>
+    </section>
+    <section class="gsec">
+      <h2><span class="num">5</span> Planner: build a mesocycle</h2>
+      <p>A mesocycle is a training block of a few weeks. You lay out your week (which days train which muscles), pick exercises, set rep ranges, and the app handles progressing the weight and volume week to week. You can start from a template or build one from scratch.</p>
+      <ul>
+        <li>Changing a workout mid-block only changes that block, not your original template.</li>
+      </ul>
+    </section>
+    <section class="gsec test">
+      <h2>What I'd love you to test</h2>
+      <p>If you only do a few things, these are the most useful:</p>
+      <ul class="check">
+        <li>Go through the first-run setup and see if the questions and starting numbers make sense.<span>Anything confusing, missing, or just annoying to tap through?</span></li>
+        <li>Log a few foods, including a barcode scan and a search.<span>Did it find the foods? Were the calories and macros believable?</span></li>
+        <li>Run a full workout start to finish and log your sets.<span>Did the rest timer, the "what's next", and the weights all behave?</span></li>
+        <li>Build or tweak a mesocycle in the planner.<span>Could you figure out how to set it up without help?</span></li>
+        <li>Export your data from <b>Profile, Settings, Your data</b>, then import it back.<span>This is how your data survives updates, so it's worth a quick try.</span></li>
+      </ul>
+      <div class="note"><b>General feel matters too.</b> If a screen looks off, a tap does nothing, or something just feels slow or wrong, that's exactly the kind of thing I want to hear.</div>
+    </section>
+    <section class="gsec">
+      <h2>If something breaks</h2>
+      <p>Jot down what you were doing and what happened. If the app actually crashes, go to <b>Profile, Settings, Diagnostics, Crash reports, Share</b> and send me the details, that has the technical bits I need.</p>
+    </section>
+    <section class="gsec">
+      <h2>Keeping your data safe</h2>
+      <p>Right now everything you log lives on your phone, and your backups are a file you control. I'm building optional cloud sync to my own server (so you'll be able to move between devices), but it isn't active in this build, nothing is sent off your phone automatically. New builds install <b>over</b> the old one and keep everything, so don't uninstall first. For your own peace of mind you can export a full backup file anytime from <b>Profile, Settings, Your data</b>, and import it on a new phone or a fresh install.</p>
+    </section>
+    <div class="guide-cta">
+      <a class="btn" href="https://drive.google.com/file/d/1EyuXh8LKdRbh_hghO1Wgtup2hkgtq6Vc/view?usp=sharing" target="_blank" rel="noopener">Download the app</a>
+    </div>
+  </div></div>
+
+</main>
+
+<!-- CHANGELOG PANEL -->
+<main id="panel-changelog" class="panel" role="tabpanel" aria-labelledby="tab-changelog" hidden>
+
+  <div class="band"><div class="inner gwrap guide-head">
+    <div class="eyebrow">Every update</div>
+    <h1>Changelog</h1>
+    <p class="lede">What changed in each build, newest first. Updating over the top of your current version keeps your data.</p>
+  </div></div>
+
+  <div class="band"><div class="inner gwrap clogs">
+    <section class="clog">
+      <div class="eyebrow">Version 0.20</div>
+      <h2>A new welcome, accounts, and bringing your history over</h2>
+      <ul class="wn">
+        <li>A new welcome screen. Your first set now has a spotlight that dims the screen and points at where to tap, and the first meal gets a short hint.</li>
+        <li>The first-workout popups are shorter: the warm-up popup is gone (the ramp shows under your first set) and the week 1 note is now called Baselining.</li>
+        <li>Protein targets for people with no body-fat reading now follow an estimated lean mass, so heavier lifters no longer get an extreme number.</li>
+        <li>You can create an account in Settings to back up your data. Your workouts and food stay on the phone either way.</li>
+        <li>Settings can now import your past workouts from a Strong or Hevy export.</li>
+        <li>Workout reminders on the days you pick, only if you have not trained yet.</li>
+        <li>Barbell sets show which plates go on each side, and the first set shows a warm-up ramp.</li>
+        <li>Your Day shows what the plan changed this week, and a short review after your first week.</li>
+        <li>Share a finished workout as text, and export your logs as spreadsheets.</li>
+        <li>The calorie target is previewed while you set your goal, and the equipment step shows what you will get.</li>
+      </ul>
+    </section>
+    <section class="clog">
+      <div class="eyebrow">Version 0.19</div>
+      <h2>A calmer first run, and big sync fixes</h2>
+      <ul class="wn">
+        <li>With no program yet, Your Day now says so and offers a Pick a plan button. Choosing a template and starting it takes four taps.</li>
+        <li>Templates are now colored tiles with a week strip, and each day shows its muscles in plain words.</li>
+        <li>The Lift tab has colored action tiles, and the duplicate Empty button is gone.</li>
+        <li>Pressing Log set without a weight now opens the keypad instead of doing nothing. A new exercise shows its first set row, with a hint about what weight to pick.</li>
+        <li>The exercise picker opens on your own lifts and popular lifts. First-workout tips and the Health Connect prompt show one at a time.</li>
+        <li>Syncing a long history no longer drops older sessions, and big uploads go up in smaller pieces.</li>
+        <li>Removed the settings rows that did nothing (Soon items, Units, the Galaxy Watch card).</li>
+      </ul>
+    </section>
+    <section class="clog">
+      <div class="eyebrow">Version 0.18</div>
+      <h2>Fix for getting stuck on the welcome screen</h2>
+      <ul class="wn">
+        <li>The welcome screen now scrolls, so the Get started button is always reachable on small screens and with large text sizes.</li>
+      </ul>
+    </section>
+    <section class="clog">
+      <div class="eyebrow">Version 0.17</div>
+      <h2>Rest timer in the header, and a faster food editor</h2>
+      <ul class="wn">
+        <li>While you rest, the top of the workout screen turns into the rest timer and the exercise list shrinks down to just what is next. Tap the timer to browse the whole workout, and it switches back to your workout time when rest is over.</li>
+        <li>On the Lift tab, This Week lets you preview any day, start one out of order, or skip it.</li>
+        <li>Editing a food now opens a full screen with grouped rows for the amount and macros, and the Eat screen fits more of your meals without scrolling.</li>
+      </ul>
+    </section>
+    <section class="clog">
+      <div class="eyebrow">Version 0.16</div>
+      <h2>Cleaner food logging, and your data moves with you</h2>
+      <ul class="wn">
+        <li>Adding food is simpler. Each food on the plate is now one tidy row with a single calorie number, and you tap the amount to change it, grams, a serving, or ounces, all in one place.</li>
+        <li>Foods that used to read "0 cal" now show the real calories worked out from their macros.</li>
+        <li>You can back up your data and restore it from Settings, Restore from a backup. That is how your history carries over when you move to a new build.</li>
+        <li>Tidied up some workout wording and a few hard-to-read labels.</li>
+      </ul>
+    </section>
+  </div></div>
+
+</main>
+
+<footer><div class="band"><div class="inner">
+  <span>Stige. Private beta. Branding isn't final.</span>
+  <span>Private beta, Android only.</span>
+</div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+    var panels = { install: document.getElementById('panel-install'), guide: document.getElementById('panel-guide'), changelog: document.getElementById('panel-changelog') };
+    function fromHash() { var h = (location.hash || '').replace('#', ''); return panels[h] ? h : 'install'; }
+    function show(name, push) {
+      if (!panels[name]) name = 'install';
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'); });
+      Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== name); });
+      if (push) { try { history.replaceState(null, '', '#' + name); } catch (e) {} }
+      window.scrollTo(0, 0);
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab, true); }); });
+    window.addEventListener('hashchange', function () { show(fromHash(), false); });
+    show(fromHash(), false);
+
+    var link = "https://drive.google.com/file/d/1EyuXh8LKdRbh_hghO1Wgtup2hkgtq6Vc/view?usp=sharing";
+    var box = document.getElementById("qr");
+    try {
+      if (window.QRCode && box) {
+        new QRCode(box, { text: link, width: 82, height: 82, colorDark: "#15140F", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+      } else if (box) { box.closest(".scan").style.display = "none"; }
+    } catch (e) { if (box && box.closest(".scan")) box.closest(".scan").style.display = "none"; }
+
+    // coverflow carousel
+    var cf = document.getElementById('cf');
+    if (cf) {
+      var slides = Array.prototype.slice.call(cf.querySelectorAll('.cf-slide'));
+      var n = slides.length, idx = 0;
+      var nameEl = document.getElementById('cfname');
+      var descEl = document.getElementById('cfdesc');
+      var dotsWrap = document.getElementById('cfdots');
+      var dots = [];
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = null;
+      slides.forEach(function (s, i) {
+        var d = document.createElement('button');
+        d.className = 'dot'; d.type = 'button';
+        d.setAttribute('role', 'tab');
+        d.setAttribute('aria-label', s.dataset.name || ('Screen ' + (i + 1)));
+        d.addEventListener('click', function () { go(i, true); });
+        dotsWrap.appendChild(d); dots.push(d);
+        s.addEventListener('click', function () { if (s.dataset.pos !== 'center') go(i, true); });
+      });
+      function render() {
+        slides.forEach(function (s, i) {
+          var rel = (i - idx + n) % n;
+          var pos = rel === 0 ? 'center' : rel === 1 ? 'right' : rel === n - 1 ? 'left' : 'hide';
+          s.dataset.pos = pos;
+          s.setAttribute('aria-hidden', pos === 'center' ? 'false' : 'true');
+        });
+        var cur = slides[idx];
+        if (nameEl) nameEl.textContent = cur.dataset.name || '';
+        if (descEl) descEl.textContent = cur.dataset.desc || '';
+        dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      }
+      function go(k, user) { idx = (k + n) % n; render(); if (user) restart(); }
+      function restart() { if (reduce) return; clearInterval(timer); timer = setInterval(function () { go(idx + 1, false); }, 5000); }
+      document.getElementById('cfprev').addEventListener('click', function () { go(idx - 1, true); });
+      document.getElementById('cfnext').addEventListener('click', function () { go(idx + 1, true); });
+      cf.addEventListener('mouseenter', function () { clearInterval(timer); });
+      cf.addEventListener('mouseleave', restart);
+      cf.addEventListener('focusin', function () { clearInterval(timer); });
+      cf.addEventListener('focusout', restart);
+      var x0 = null;
+      cf.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      cf.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) go(dx < 0 ? idx + 1 : idx - 1, true);
+        x0 = null;
+      });
+      render(); restart();
+    }
+  })();
+</script>
+<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.20">
+  <div class="wncard">
+    <div class="eyebrow">What's new in 0.20</div>
+    <h3>A new welcome, accounts, and bringing your history over</h3>
+    <p class="wn-lead">Update over the top of your current version and your data stays.</p>
+    <ul class="wn">
+      <li><b>First set spotlight.</b> The screen dims and points at where to tap. The first meal gets a short hint too.</li>
+      <li><b>Shorter first-workout popups.</b> The warm-up popup is gone, and the week 1 note is now called Baselining.</li>
+      <li><b>Protein.</b> With no body-fat reading, targets follow an estimated lean mass, so heavier lifters no longer get an extreme number.</li>
+      <li><b>Accounts.</b> Create one in Settings to back up your data. Workouts and food stay on the phone either way.</li>
+      <li><b>Import.</b> Settings can bring in past workouts from a Strong or Hevy export.</li>
+      <li><b>Workouts.</b> Barbell sets show plates per side, and Your Day shows what the plan changed this week.</li>
+      <li><b>Goal screen.</b> The calorie target is previewed while you set your goal.</li>
+    </ul>
+    <button class="wnclose" type="button" id="wnclose">Got it</button>
+  </div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('wnmodal'),o=document.getElementById('wnopen'),c=document.getElementById('wnclose');
+  if(!m)return;
+  function open(){m.classList.add('open');}
+  function close(){m.classList.remove('open');try{localStorage.setItem('wn_020_seen','1');}catch(e){}}
+  if(o)o.addEventListener('click',open);
+  if(c)c.addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+  try{if(!localStorage.getItem('wn_020_seen'))open();}catch(e){open();}
+})();
+</script>
+</body>
+</html>
+
