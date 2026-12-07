@@ -109,14 +109,15 @@
   .showcase h2 { color: var(--app-cream); }
   .showcase .intro { margin: 0.6rem auto 0; color: #b7ab97; max-width: 48ch; }
   .coverflow { margin-top: 2.6rem; }
-  .cf-stage { position: relative; height: 520px; perspective: 1600px; }
-  .cf-slide { position: absolute; top: 0; left: 50%; width: 278px; margin-left: -139px; cursor: pointer;
+  .cf-stage { position: relative; height: 640px; perspective: 1600px; }
+  .cf-slide { position: absolute; top: 0; left: 50%; width: 296px; margin-left: -148px; cursor: pointer;
     transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .6s ease, filter .6s ease; will-change: transform, opacity; }
   .cf-slide[data-pos="center"] { transform: translateX(0) scale(1) rotateY(0deg); opacity: 1; filter: none; z-index: 3; cursor: default; }
   .cf-slide[data-pos="right"] { transform: translateX(74%) scale(.82) rotateY(-32deg); opacity: .5; filter: brightness(.68); z-index: 2; }
   .cf-slide[data-pos="left"]  { transform: translateX(-74%) scale(.82) rotateY(32deg); opacity: .5; filter: brightness(.68); z-index: 2; }
   .cf-slide[data-pos="hide"]  { transform: translateX(0) scale(.6); opacity: 0; z-index: 1; pointer-events: none; }
-  .cf-slide .phone { zoom: 1.3; box-shadow: 0 30px 60px -28px rgba(0,0,0,.85); }
+  .cf-slide .phone img { display:block; width:100%; height:auto; border-radius:22px; }
+  .cf-slide .phone { box-shadow: 0 30px 60px -28px rgba(0,0,0,.85); }
   .cf-caption { margin-top: 1.4rem; min-height: 6.2rem; }
   .cf-name { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.9rem, 3.4vw, 2.6rem); text-transform: uppercase; line-height: 1; letter-spacing: 0.005em; }
   .cf-desc { margin: 0.55rem auto 0; color: #cdc4b4; max-width: 46ch; font-size: 1.05rem; }
@@ -182,8 +183,8 @@
     .after { grid-template-columns: 1fr; gap: 1.8rem; }
   }
   @media (max-width: 600px) {
-    .cf-stage { height: 520px; }
-    .cf-slide { width: 278px; margin-left: -139px; }
+    .cf-stage { height: 640px; }
+    .cf-slide { width: 296px; margin-left: -148px; }
     .cf-slide[data-pos="right"] { transform: translateX(78%) scale(.78) rotateY(-28deg); }
     .cf-slide[data-pos="left"]  { transform: translateX(-78%) scale(.78) rotateY(28deg); }
   }
@@ -240,65 +241,21 @@
     <h2>A look inside</h2>
     <div class="coverflow" id="cf">
       <div class="cf-stage">
+        <div class="cf-slide" data-name="Your Day" data-desc="Today's workout, calories left, weight and meals, all on one screen.">
+          <div class="phone"><img src="img/your-day.png" width="720" height="1477" alt="Your Day screen: today's workout, calories left, weight and meals" decoding="async"></div>
+        </div>
 
-        <div class="cf-slide" data-name="Eat" data-desc="Log food into your meals and track macros against your daily targets. Search the database or scan a barcode.">
-          <div class="phone"><div class="screen">
-            <div class="sstat"><span>9:41</span><span class="av">S</span></div>
-            <div class="stabs"><span>Your Day</span><span class="on">Eat</span><span>Lift</span></div>
-            <div class="ahero">
-              <div class="k">CALORIES LEFT</div>
-              <div class="big">1,540</div>
-              <div class="meta">820 eaten, 2,360 target</div>
-            </div>
-            <div class="macros">
-              <div class="m"><div class="lab">CARBS</div><div class="v">96g</div><div class="bar"><i style="width:55%;background:var(--app-amber)"></i></div></div>
-              <div class="m"><div class="lab">FAT</div><div class="v">28g</div><div class="bar"><i style="width:40%;background:var(--app-coral)"></i></div></div>
-              <div class="m"><div class="lab">PROTEIN</div><div class="v">71g</div><div class="bar"><i style="width:48%;background:var(--app-sky)"></i></div></div>
-            </div>
-            <div class="arow"><span class="d a"></span><div><div class="t">Breakfast</div><div class="s">Oats, banana, 420 kcal</div></div></div>
-            <div class="arow"><span class="d c"></span><div><div class="t">Lunch</div><div class="s">Chicken, rice, 400 kcal</div></div></div>
-            <div class="addrow"><span class="plus">+</span> Add food to Dinner</div>
-          </div></div>
+        <div class="cf-slide" data-name="Eat" data-desc="Log food into your meals and track macros against your daily targets.">
+          <div class="phone"><img src="img/eat.png" width="720" height="1477" alt="Eat screen: calories left, macro bars and meals with logged foods" decoding="async"></div>
         </div>
 
         <div class="cf-slide" data-name="Lift" data-desc="Run a workout one set at a time. The rest timer starts itself and your next lift is always queued up.">
-          <div class="phone"><div class="screen">
-            <div class="sstat"><span>9:41</span><span class="av">S</span></div>
-            <div class="stabs"><span>Your Day</span><span>Eat</span><span class="on">Lift</span></div>
-            <div class="ahero">
-              <div class="k">LEGS A</div>
-              <div class="big">Set 2 of 3</div>
-              <div class="meta">Hack Squat, rest 1:28</div>
-              <div class="weeks"><span class="done">1</span><span class="cur">2</span><span>3</span></div>
-              <div class="abtn">Log 10 reps @ 230 lbs</div>
-            </div>
-            <div class="arow"><span class="d c"></span><div><div class="t">Hack Squat</div><div class="s">Working set, 2 RIR</div></div><span class="end">2/3</span></div>
-            <div class="arow"><span class="d"></span><div><div class="t">Leg Press</div><div class="s">Up next, 3 sets</div></div></div>
-            <div class="arow"><span class="d"></span><div><div class="t">Lying Curl</div><div class="s">Up next, 3 sets</div></div></div>
-          </div></div>
+          <div class="phone"><img src="img/lift.png" width="720" height="1477" alt="Active workout with a set being logged and the next exercises queued" decoding="async"></div>
         </div>
-
-        <div class="cf-slide" data-name="Planner" data-desc="Build a mesocycle: lay out your training week, pick exercises and rep ranges, and it progresses you week to week.">
-          <div class="phone"><div class="screen">
-            <div class="sstat"><span>9:41</span><span class="av">S</span></div>
-            <div class="stabs"><span class="on">Build your week</span></div>
-            <div class="ahero">
-              <div class="k">4-WEEK MESOCYCLE</div>
-              <div class="big">Hypertrophy<br>Block 1</div>
-              <div class="meta">Push / Pull / Legs, 5 days</div>
-            </div>
-            <div class="days"><span>Mon</span><span class="on">Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
-            <div class="secbar"><span class="h">LEGS DAY</span><span class="n">3 exercises</span></div>
-            <div class="arow"><span class="d c"></span><div><div class="t">Hack Squat</div><div class="s">3 sets, 8-10 reps, 2 RIR</div></div></div>
-            <div class="arow"><span class="d a"></span><div><div class="t">Lateral Raise</div><div class="s">3 sets, 12-15 reps, 1 RIR</div></div></div>
-            <div class="addrow"><span class="plus">+</span> Add exercise</div>
-          </div></div>
-        </div>
-
       </div>
       <div class="cf-caption">
-        <div class="cf-name" id="cfname" aria-live="polite">Eat</div>
-        <p class="cf-desc" id="cfdesc">Log food into your meals and track macros against your daily targets. Search the database or scan a barcode.</p>
+        <div class="cf-name" id="cfname" aria-live="polite">Your Day</div>
+        <p class="cf-desc" id="cfdesc">Today's workout, calories left, weight and meals, all on one screen.</p>
       </div>
       <div class="cbar">
         <button class="cbtn" type="button" id="cfprev" aria-label="Previous screen"><svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg></button>
