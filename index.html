@@ -234,7 +234,7 @@
         <div class="cap"><b>On a computer?</b>Scan this.</div>
       </div>
     </div>
-    <button class="wnlink" type="button" id="wnopen">What's new in 0.20</button>
+    <button class="wnlink" type="button" id="wnopen">What's new in 0.21</button>
   </div></div>
 
   <section class="showcase"><div class="band"><div class="inner">
@@ -375,6 +375,12 @@
 
   <div class="band"><div class="inner gwrap clogs">
     <section class="clog">
+      <h2><span class="cv">0.21</span> Plans now match the equipment you picked</h2>
+      <ul class="wn">
+        <li>When you start a plan, any lift that needs equipment you did not pick is swapped for the closest one you can do. Plans you already started are not changed.</li>
+      </ul>
+    </section>
+    <section class="clog">
       <h2><span class="cv">0.20</span> A new welcome, accounts, and bringing your history over</h2>
       <ul class="wn">
         <li>A new welcome screen. Your first set now has a spotlight that dims the screen and points at where to tap, and the first meal gets a short hint.</li>
@@ -509,19 +515,13 @@
     }
   })();
 </script>
-<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.20">
+<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.21">
   <div class="wncard">
-    <div class="eyebrow">What's new in 0.20</div>
-    <h3>A new welcome, accounts, and bringing your history over</h3>
+    <div class="eyebrow">What's new in 0.21</div>
+    <h3>Plans now match the equipment you picked</h3>
     <p class="wn-lead">Update over the top of your current version and your data stays.</p>
     <ul class="wn">
-      <li><b>First set spotlight.</b> The screen dims and points at where to tap. The first meal gets a short hint too.</li>
-      <li><b>Shorter first-workout popups.</b> The warm-up popup is gone, and the week 1 note is now called Baselining.</li>
-      <li><b>Protein.</b> With no body-fat reading, targets follow an estimated lean mass, so heavier lifters no longer get an extreme number.</li>
-      <li><b>Accounts.</b> Create one in Settings to back up your data. Workouts and food stay on the phone either way.</li>
-      <li><b>Import.</b> Settings can bring in past workouts from a Strong or Hevy export.</li>
-      <li><b>Workouts.</b> Barbell sets show plates per side, and Your Day shows what the plan changed this week.</li>
-      <li><b>Goal screen.</b> The calorie target is previewed while you set your goal.</li>
+      <li><b>Plans.</b> When you start a plan, any lift that needs equipment you did not pick is swapped for the closest one you can do. Plans you already started are not changed.</li>
     </ul>
     <button class="wnclose" type="button" id="wnclose">Got it</button>
     <button class="wnlink wnall" type="button" id="wnall">See every past update</button>
@@ -532,7 +532,7 @@
   var m=document.getElementById('wnmodal'),o=document.getElementById('wnopen'),c=document.getElementById('wnclose');
   if(!m)return;
   function open(){m.classList.add('open');}
-  function close(){m.classList.remove('open');try{localStorage.setItem('wn_020_seen','1');}catch(e){}}
+  function close(){m.classList.remove('open');try{localStorage.setItem('wn_021_seen','1');}catch(e){}}
   if(o)o.addEventListener('click',open);
   if(c)c.addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target===m)close();});
@@ -540,7 +540,7 @@
   var all=document.getElementById('wnall');
   if(all)all.addEventListener('click',function(){close();location.hash='changelog';});
   var h=(location.hash||'').replace('#','');
-  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_020_seen'))open();}catch(e){open();}}
+  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_021_seen'))open();}catch(e){open();}}
 })();
 </script>
 </body>
