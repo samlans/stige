@@ -234,7 +234,7 @@
         <div class="cap"><b>On a computer?</b>Scan this.</div>
       </div>
     </div>
-    <button class="wnlink" type="button" id="wnopen">What's new in 0.21</button>
+    <button class="wnlink" type="button" id="wnopen">What's new in 0.22</button>
   </div></div>
 
   <section class="showcase"><div class="band"><div class="inner">
@@ -382,6 +382,14 @@
 
   <div class="band"><div class="inner gwrap clogs">
     <section class="clog">
+      <h2><span class="cv">0.22</span> Build a plan around your equipment</h2>
+      <ul class="wn">
+        <li>Lift now has New plan and New workout. New plan asks for your equipment, plan type and days, then makes a plan or suggests matching templates. Shuffle the lifts in the preview until you like them.</li>
+        <li>Plans only use standard lifts, and a template swaps in standard lifts for the equipment you picked.</li>
+        <li>New workout starts an empty workout, or builds and saves one to reuse.</li>
+      </ul>
+    </section>
+    <section class="clog">
       <h2><span class="cv">0.21</span> Plans now match the equipment you picked</h2>
       <ul class="wn">
         <li>When you start a plan, any lift that needs equipment you did not pick is swapped for the closest one you can do. Plans you already started are not changed.</li>
@@ -522,12 +530,14 @@
     }
   })();
 </script>
-<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.21">
+<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.22">
   <div class="wncard">
-    <div class="eyebrow">What's new in 0.21</div>
-    <h3>Plans now match the equipment you picked</h3>
+    <div class="eyebrow">What's new in 0.22</div>
+    <h3>Build a plan around your equipment</h3>
     <ul class="wn">
-      <li><b>Plans.</b> When you start a plan, any lift that needs equipment you did not pick is swapped for the closest one you can do. Plans you already started are not changed.</li>
+      <li><b>New plan.</b> Lift now has New plan and New workout. New plan asks for your equipment, plan type and days, then makes a plan or suggests matching templates. Shuffle the lifts in the preview until you like them.</li>
+      <li><b>Standard lifts.</b> Plans only use standard lifts, and a template swaps in standard lifts for the equipment you picked.</li>
+      <li><b>New workout.</b> New workout starts an empty workout, or builds and saves one to reuse.</li>
     </ul>
     <button class="wnclose" type="button" id="wnclose">Got it</button>
     <button class="wnlink wnall" type="button" id="wnall">Changelog</button>
@@ -538,7 +548,7 @@
   var m=document.getElementById('wnmodal'),o=document.getElementById('wnopen'),c=document.getElementById('wnclose');
   if(!m)return;
   function open(){m.classList.add('open');}
-  function close(){m.classList.remove('open');try{localStorage.setItem('wn_021_seen','1');}catch(e){}}
+  function close(){m.classList.remove('open');try{localStorage.setItem('wn_022_seen','1');}catch(e){}}
   if(o)o.addEventListener('click',open);
   if(c)c.addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target===m)close();});
@@ -546,7 +556,7 @@
   var all=document.getElementById('wnall');
   if(all)all.addEventListener('click',function(){close();location.hash='changelog';});
   var h=(location.hash||'').replace('#','');
-  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_021_seen'))open();}catch(e){open();}}
+  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_022_seen'))open();}catch(e){open();}}
 })();
 </script>
 </body>
