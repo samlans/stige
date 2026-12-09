@@ -234,7 +234,7 @@
         <div class="cap"><b>On a computer?</b>Scan this.</div>
       </div>
     </div>
-    <button class="wnlink" type="button" id="wnopen">What's new in 0.23</button>
+    <button class="wnlink" type="button" id="wnopen">What's new in 0.24</button>
   </div></div>
 
   <section class="showcase"><div class="band"><div class="inner">
@@ -382,6 +382,16 @@
   </div></div>
 
   <div class="band"><div class="inner gwrap clogs">
+    <section class="clog">
+      <h2><span class="cv">0.24</span> Leave a workout without losing it</h2>
+      <ul class="wn">
+        <li>You can go back to the rest of the app during a workout. Your Day shows the running timer and a Resume button.</li>
+        <li>In the exercise menu the rest timer is first, Replace opens the swap popup, and holding any exercise lets you drag it into a new order.</li>
+        <li>Log set and Add set sit side by side, and the set type shows in its own pill.</li>
+        <li>Eat search now finds 199 everyday foods without a connection.</li>
+        <li>Pump and feel questions only appear when Advanced balancing is on.</li>
+      </ul>
+    </section>
     <section class="clog">
       <h2><span class="cv">0.23</span> Redo setup and delete your data</h2>
       <ul class="wn">
@@ -538,13 +548,14 @@
     }
   })();
 </script>
-<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.23">
+<div class="wnmodal" id="wnmodal" role="dialog" aria-modal="true" aria-label="What's new in 0.24">
   <div class="wncard">
-    <div class="eyebrow">What's new in 0.23</div>
-    <h3>Redo setup and delete your data</h3>
+    <div class="eyebrow">What's new in 0.24</div>
+    <h3>Leave a workout without losing it</h3>
     <ul class="wn">
-      <li><b>Redo setup.</b> Profile, Settings, Your data now has Redo setup, which reopens the welcome questions without deleting anything.</li>
-      <li><b>Delete all data.</b> Delete all data on this phone erases your profile, workouts and food and closes the app. Export first if you want a copy.</li>
+      <li><b>Leave and resume.</b> You can go back to the rest of the app during a workout. Your Day shows the running timer and a Resume button.</li>
+      <li><b>Exercise menu.</b> The rest timer is first, Replace opens the swap popup, and holding any exercise lets you drag it into a new order.</li>
+      <li><b>Offline foods.</b> Eat search now finds 199 everyday foods without a connection.</li>
     </ul>
     <button class="wnclose" type="button" id="wnclose">Got it</button>
     <button class="wnlink wnall" type="button" id="wnall">Changelog</button>
@@ -555,7 +566,7 @@
   var m=document.getElementById('wnmodal'),o=document.getElementById('wnopen'),c=document.getElementById('wnclose');
   if(!m)return;
   function open(){m.classList.add('open');}
-  function close(){m.classList.remove('open');try{localStorage.setItem('wn_023_seen','1');}catch(e){}}
+  function close(){m.classList.remove('open');try{localStorage.setItem('wn_024_seen','1');}catch(e){}}
   if(o)o.addEventListener('click',open);
   if(c)c.addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target===m)close();});
@@ -563,7 +574,7 @@
   var all=document.getElementById('wnall');
   if(all)all.addEventListener('click',function(){close();location.hash='changelog';});
   var h=(location.hash||'').replace('#','');
-  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_023_seen'))open();}catch(e){open();}}
+  if(h===''||h==='install'){try{if(!localStorage.getItem('wn_024_seen'))open();}catch(e){open();}}
 })();
 </script>
 </body>
